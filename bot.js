@@ -73,7 +73,7 @@ async function send(label, address, signature, args = [], valueEth = '') {
 // ---------- tasks ----------
 async function faucetTask() {
   const addr = env('FAUCET_CONTRACT');
-  if (!addr) { log('faucet: FAUCET_CONTRACT kosong, skip'); return true; }
+  if (!addr) { log('faucet: skip (FAUCET_CONTRACT kosong)'); return true; }
   return send('faucet', addr, env('FAUCET_FUNCTION', 'claim()'), json('FAUCET_ARGS', '[]'));
 }
 
@@ -95,11 +95,11 @@ async function ensureApproval(token, spender) {
 async function marketBetTask() {
   const market = env('MARKET_CONTRACT');
   const sig = env('MARKET_BUY_FUNCTION');
-  if (!market || !sig) { log('market: MARKET_CONTRACT/MARKET_BUY_FUNCTION kosong, skip'); return true; }
+  if (!market || !sig) { log('market-bet: skip (MARKET_CONTRACT/MARKET_BUY_FUNCTION kosong)'); return true; }
 
   const today = new Date().toISOString().slice(0, 10);
   const max = Number(env('MAX_BETS_PER_DAY', '1'));
-  if ((state.bets[today] ?? 0) >= max) { log('market: batas taruhan harian tercapai'); return true; }
+  if ((state.bets[today] ?? 0) >= max) { log('market-bet: batas taruhan harian tercapai'); return true; }
 
   if (env('MARKET_TOKEN')) await ensureApproval(env('MARKET_TOKEN'), market);
   const ok = await send('market-bet', market, sig, json('MARKET_BUY_ARGS', '[]'), env('MARKET_BUY_VALUE_ETH'));
@@ -139,9 +139,23 @@ async function tick() {
 async function main() {
   const net = await provider.getNetwork();
   const bal = await provider.getBalance(wallet.address);
+  log(`=== AcepyR Bot ===`);
   log(`Wallet ${wallet.address} | chain ${net.chainId} | saldo ${ethers.formatEther(bal)} ETH`);
   log(DRY_RUN ? 'MODE: DRY_RUN (tidak mengirim transaksi)' : 'MODE: LIVE');
   if (bal === 0n) log('Peringatan: saldo ETH 0, butuh sedikit ETH Base Sepolia untuk gas.');
+
+  // Konfigurasi ringkasan
+  log('===== CONFIG SUMMARY =====');
+  log(`  PRIVATE_KEY   : ${env('PRIVATE_KEY') ? 'terisi' : 'TIDAK (harus ada)'}`);
+  log(`  RPC_URL       : ${env('RPC_URL', '<default>')}`);
+  log(`  CHAIN_ID      : ${env('CHAIN_ID', '84532')}`);
+  log(`  DRY_RUN       : ${DRY_RUN ? 'yes' : 'no'}`);
+  log(`  RUN_ONCE      : ${RUN_ONCE ? 'yes' : 'no'}`);
+  log(`  FAUCET_CONTRACT  : ${env('FAUCET_CONTRACT') ? 'set' : 'tidak (task faucet skip)'}`);
+  log(`  MARKET_CONTRACT  : ${env('MARKET_CONTRACT') ? 'set' : 'tidak (task market-bet skip)'}`);
+  log(`  MARKET_BUY_FUNCTION : ${env('MARKET_BUY_FUNCTION') ? 'set' : 'tidak (task market-bet skip)'}`);
+  log(`  MARKET_CLAIM_IDS   : ${env('MARKET_CLAIM_IDS') ? 'set' : 'tidak (task market-claim skip)'}`);
+  log('=========================');
 
   if (RUN_ONCE) { await tick(); return; }
   for (;;) {

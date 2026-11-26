@@ -1,0 +1,16 @@
+{
+  "platform": "acepyr",
+  "baseUrl": "https://www.acepyr.com",
+  "auth": {
+    "method": "google-oauth",
+    "token": "",
+    "referer": ""
+  },
+  "wallets": [
+    {
+      "label": "main",
+      "address": "",
+      "privateKey": ""
+    }
+  ]
+}

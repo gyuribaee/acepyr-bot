@@ -1,0 +1,17 @@
+{
+  "name": "acepyr-bot",
+  "version": "1.0.0",
+  "description": "AcepyR prediction market bot — faucet, market bet, claim (Base Sepolia)",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=16.0.0" },
+  "scripts": {
+    "start": "node bot.js",
+    "dry": "DRY_RUN=true node bot.js",
+    "once": "RUN_ONCE=true node bot.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "ethers": "^6.13.0"
+  }
+}

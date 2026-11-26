@@ -1,0 +1,14 @@
+# Secrets (tidak pernah push)
+.env
+*.key
+*.pem
+
+# Node
+node_modules/
+
+# Runtime state
+state.json
+
+# OS / editor
+.DS_Store
+*.log

@@ -1,0 +1,15 @@
+{
+  "cdp_url": "http://127.0.0.1:9222",
+  "token_file": null,
+  "amount": 400,
+  "min_prob": 0.82,
+  "min_diff_pct": 0.08,
+  "ask_min": 75,
+  "ask_max": 85,
+  "entry_secs_min": 55,
+  "entry_secs_max": 200,
+  "poll_interval": 6,
+  "api_base": "https://api.acepyr.com",
+  "log_file": null,
+  "dry_run": false
+}

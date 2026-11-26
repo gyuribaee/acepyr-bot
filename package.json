@@ -1,17 +1,17 @@
 {
-  "name": "acepyr-bot",
+  "name": "acepyr-v2",
   "version": "1.0.0",
-  "description": "AcepyR prediction market bot — faucet, market bet, claim (Base Sepolia)",
-  "type": "module",
-  "license": "UNLICENSED",
-  "engines": { "node": ">=16.0.0" },
+  "description": "Acepyr Auto-Trader (Node.js) — 5-min Up/Down prediction bot via CDP browser",
+  "main": "index.js",
+  "license": "MIT",
+  "engines": { "node": ">=22.0.0" },
   "scripts": {
-    "start": "node bot.js",
-    "dry": "DRY_RUN=true node bot.js",
-    "once": "RUN_ONCE=true node bot.js"
+    "start": "node index.js",
+    "dry": "node index.js --dry-run",
+    "once": "node index.js --config config.json"
   },
-  "dependencies": {
-    "dotenv": "^16.4.5",
-    "ethers": "^6.13.0"
-  }
+  "keywords": ["acepyr", "trading-bot", "nodejs", "cdp"],
+  "author": "pajri",
+  "license": "MIT",
+  "dependencies": {}
 }

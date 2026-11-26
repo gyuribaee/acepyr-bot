@@ -1,5 +1,6 @@
 # Secrets (tidak pernah push)
 .env
+.acepyr-token.txt
 *.key
 *.pem
 

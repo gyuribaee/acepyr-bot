@@ -3,9 +3,12 @@ import fs from 'node:fs';
 import { ethers } from 'ethers';
 
 // ---------- helpers ----------
-const env = (k, d = '') => (process.env[k] ?? d).trim();
+const env = (k, d = '') => {
+  const v = process.env[k];
+  return v === undefined ? String(d) : String(v).trim();
+};
 const bool = (k, d) => env(k, String(d)).toLowerCase() === 'true';
-const hours = (k, d) => Number(env(k, d)) * 3600_000;
+const hours = (k, d) => Number(env(k, String(d))) * 3600_000;
 const json = (k, d) => {
   try { return JSON.parse(env(k, d)); }
   catch { throw new Error(`.env ${k} bukan JSON valid`); }
